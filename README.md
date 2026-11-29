@@ -4,7 +4,7 @@ Static site for the GameSlate, BookSlate, StringSlate, JamSlate, SongSlate, Trac
 Live: https://gameslate-blip.github.io/digitalslate/
 
 ## Pages
-- `/` and `/pt/`: studio home with the app chooser (cards with screenshots)
+- `/` and `/pt/`: studio home with the app chooser, grouped in categories (Gaming, Music & Books, Others; see `CATEGORIES` in the script) with jump chips
 - `/<app>/` and `/pt/<app>/`: app page (hero, screenshots, features)
 - `/<app>/privacy/` and `/<app>/terms/`: legal pages (and in Portuguese under `/pt/`, from `content/legal/pt/`)
 - `app-ads.txt`: AdMob seller file; must be served from the root of the developer-website domain (currently served from the old repo gameslate-blip/gameslate-blip.github.io; keep it there)
@@ -24,7 +24,7 @@ The HTML is generated. Edit `tools/build_site.py` (texts for every app in EN and
 
 Do not edit the generated HTML by hand.
 
-- New app: add it to `APPS` and `ORDER` in the script, put its icon and screenshots in `assets/img/`, add `content/legal/<app>-privacy.html` and `-terms.html` (and the `pt/` versions).
+- New app: add it to `APPS`, `ORDER` and one category in `CATEGORIES` in the script, put its icon and screenshots in `assets/img/`, add `content/legal/<app>-privacy.html` and `-terms.html` (and the `pt/` versions).
 - Google Play button: there is a comment `Add the Google Play button here` in `app_page()`; add the link when an app is published.
 - Screenshots: 450x800 webp, made from the apps' `play-store/screenshots/`.
 - Custom domain later: add a `CNAME` file to the root repo and change `SITE` in the script.

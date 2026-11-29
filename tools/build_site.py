@@ -158,6 +158,14 @@ APPS = {
 }
 ORDER = ["gameslate", "bookslate", "stringslate", "jamslate", "songslate", "trackslate", "celestar"]
 
+# The home page groups the apps in categories (slug, English, Portuguese, apps in display order). Every app must be in exactly one.
+CATEGORIES = [
+    ("gaming", "Gaming", "Jogos", ["gameslate"]),
+    ("music-books", "Music & Books", "Música e Livros", ["stringslate", "jamslate", "songslate", "trackslate", "bookslate"]),
+    ("others", "Others", "Outros", ["celestar"]),
+]
+assert sorted(a for c in CATEGORIES for a in c[3]) == sorted(ORDER)
+
 # --- interface texts ----------------------------------------------------------------------
 UI = {
     "en": dict(
@@ -272,7 +280,10 @@ def app_card(path, lang, app):
 def home_page(lang):
     t = UI[lang]
     path = "pt/" if lang == "pt" else ""
-    cards = "".join(app_card(path, lang, a) for a in ORDER)
+    chips = "".join(f'<a class="chip" href="#{slug}">{(en if lang == "en" else pt).replace("&", "&amp;")}</a>' for slug, en, pt, _ in CATEGORIES)
+    groups = "".join(
+        f'<div class="cat" id="{slug}"><h3 class="cathead">{(en if lang == "en" else pt).replace("&", "&amp;")}</h3><div class="apps">{"".join(app_card(path, lang, a) for a in apps)}</div></div>'
+        for slug, en, pt, apps in CATEGORIES)
     facts = "".join(f"<li>{f}</li>" for f in t["facts"])
     body = f'''<div class="wrap hero">
   <div class="eyebrow">{t["studio_eyebrow"]}</div>
@@ -282,7 +293,8 @@ def home_page(lang):
 </div>
 <section id="apps"><div class="wrap">
   <div class="eyebrow">{t["pick_eyebrow"]}</div><h2>{t["pick_h2"]}</h2>
-  <div class="apps">{cards}</div>
+  <nav class="chips" aria-label="{t["pick_eyebrow"]}">{chips}</nav>
+  {groups}
 </div></section>
 <section id="about"><div class="wrap two">
   <div><div class="eyebrow">{t["dev_eyebrow"]}</div><h2>{t["dev_h2"]}</h2></div>

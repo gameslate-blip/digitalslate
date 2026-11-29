@@ -113,3 +113,11 @@ footer a:hover { color: var(--text); }
 }
 @media (max-width: 480px) { nav a[href*="#about"] { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .appcard { transition: none; } }
+
+/* categories on the home page */
+.chips { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 30px; }
+.chip { display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); font-weight: 700; font-size: .92rem; }
+.chip:hover { border-color: var(--accent); text-decoration: none; }
+.cat { margin-top: 34px; scroll-margin-top: 80px; }
+.cat:first-of-type { margin-top: 0; }
+.cathead { font-size: 1.3rem; letter-spacing: -.03em; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
