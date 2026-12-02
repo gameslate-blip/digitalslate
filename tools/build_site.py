@@ -155,13 +155,33 @@ APPS = {
                        ("3 · Seu", "Mapa astral e céu do nascimento", "Sol, Lua e ascendente, planetas nas casas, aspectos e trânsitos de hoje, além do céu como estava no dia e no lugar em que você nasceu.")],
                 note="O CeleStar não exige conta e funciona sem internet. Seus dados de nascimento ficam no seu celular. A câmera só serve para mostrar a imagem ao vivo atrás do mapa estelar: nada é gravado, guardado ou enviado. A astrologia é tradição e entretenimento, não ciência nem previsão; a astronomia é real. Os cálculos usam o <a href=\"https://github.com/cosinekitty/astronomy\" target=\"_blank\" rel=\"noopener\">Astronomy Engine</a> (MIT), as estrelas e linhas de constelações vêm do d3-celestial de Olaf Frohn (BSD-3, baseado no catálogo Hipparcos) e os dados de cidades do <a href=\"https://www.geonames.org\" target=\"_blank\" rel=\"noopener\">GeoNames</a> (CC BY 4.0)."),
     ),
+    "pedalslate": dict(
+        name=("Pedal", "Slate"), accent="#f3c46b", shots=["pedalslate-1", "pedalslate-2", "pedalslate-3", "pedalslate-4"],
+        pt_shots=["pedalslate-pt-1", "pedalslate-pt-2", "pedalslate-pt-3", "pedalslate-pt-4"],
+        en=dict(kind="Pedalboard planner", tagline="Plan your pedalboard.",
+                blurb="Pick your pedals and a style: get a suggested signal chain, board size and power supply. For guitar and bass, in English and Portuguese.",
+                hero="Plan your<br><em>pedalboard.</em>", eyebrow="Signal chain, board size and power",
+                lead="Pick the pedals you own or plan to buy and a style of music. PedalSlate suggests the order to plug them in, the size of board they need and the kind of power supply. For guitar and bass. Available in English and Portuguese. Coming soon to Google Play.",
+                feats=[("1 · Pick", "About 500 pedals", "Search by brand, model or type, including Brazilian makers, or add a pedal by hand."),
+                       ("2 · Order", "A chain for your style", "Nine styles for guitar and bass, an optional amp FX loop, and alternatives worth trying, each with a short reason."),
+                       ("3 · Build", "Board size and power", "An approximate board size, the outputs and current your supply needs, and a plan you can share as text.")],
+                note="PedalSlate does not require an account and works without an internet connection. Your boards stay on your phone. Many sizes and power figures are still estimates, and the app marks them: check voltage, current and polarity with the maker before you buy or plug in. Suggestions are a starting point; your ears decide. Brand and product names belong to their owners; PedalSlate is independent and not affiliated with or endorsed by them."),
+        pt=dict(kind="Planejador de pedalboard", tagline="Planeje seu pedalboard.",
+                blurb="Escolha seus pedais e um estilo: receba uma sugestão de cadeia de sinal, tamanho do board e fonte. Para guitarra e baixo, em português e inglês.",
+                hero="Planeje seu<br><em>pedalboard.</em>", eyebrow="Cadeia de sinal, tamanho e fonte",
+                lead="Escolha os pedais que você tem ou quer comprar e um estilo de música. O PedalSlate sugere a ordem de ligação, o tamanho do board e o tipo de fonte. Para guitarra e baixo. Disponível em português e inglês. Em breve no Google Play.",
+                feats=[("1 · Escolha", "Cerca de 500 pedais", "Busque por marca, modelo ou tipo, incluindo fabricantes brasileiros, ou adicione um pedal manualmente."),
+                       ("2 · Ordene", "Uma cadeia para o seu estilo", "Nove estilos para guitarra e baixo, loop de efeitos do amp opcional e alternativas para testar, cada uma com uma explicação curta."),
+                       ("3 · Monte", "Tamanho do board e fonte", "Um tamanho aproximado de board, as saídas e a corrente que sua fonte precisa e um plano que você pode compartilhar como texto.")],
+                note="O PedalSlate não exige conta e funciona sem internet. Seus boards ficam no seu celular. Muitas medidas e valores de consumo ainda são estimativas, e o app os marca: confira tensão, corrente e polaridade com o fabricante antes de comprar ou ligar. As sugestões são um ponto de partida; quem decide é o seu ouvido. Marcas e nomes de produtos pertencem a seus donos; o PedalSlate é independente e não é afiliado nem endossado por eles."),
+    ),
 }
-ORDER = ["gameslate", "bookslate", "stringslate", "jamslate", "songslate", "trackslate", "celestar"]
+ORDER = ["gameslate", "bookslate", "stringslate", "jamslate", "songslate", "trackslate", "celestar", "pedalslate"]
 
 # The home page groups the apps in categories (slug, English, Portuguese, apps in display order). Every app must be in exactly one.
 CATEGORIES = [
     ("gaming", "Gaming", "Jogos", ["gameslate"]),
-    ("music-books", "Music & Books", "Música e Livros", ["stringslate", "jamslate", "songslate", "trackslate", "bookslate"]),
+    ("music-books", "Music & Books", "Música e Livros", ["stringslate", "pedalslate", "jamslate", "songslate", "trackslate", "bookslate"]),
     ("others", "Others", "Outros", ["celestar"]),
 ]
 assert sorted(a for c in CATEGORIES for a in c[3]) == sorted(ORDER)
@@ -171,27 +191,27 @@ UI = {
     "en": dict(
         lang="en", home="Home", apps="Apps", about="About", contact="Contact", other="PT", other_label="Português",
         studio_eyebrow="Digital Slate Database", studio_h1="Small apps for<br><em>what's next.</em>",
-        studio_lead="Independent Android apps for your next game, your next book, your next tune, your next jam, your next track and tonight's sky. No accounts, no clutter.",
+        studio_lead="Independent Android apps for your next game, your next book, your next tune, your next jam, your next track, your next pedalboard and tonight's sky. No accounts, no clutter.",
         pick_eyebrow="Choose an app", pick_h2="Pick a slate.", details="See the app", privacy="Privacy", terms="Terms",
         shots_h="Screenshots", feats_eyebrow="What's inside", more_h="More from Digital Slate", more_eyebrow="Other apps",
         support="Support", legal_en="", policy="Privacy policy", termsfull="Terms of use", back="All apps",
         dev_eyebrow="About the developer", dev_h2="Made by one person.",
         dev_p="Digital Slate Database is an independent studio making small, useful Android apps.",
         dev_p2="Questions or privacy requests:", tagline="Small, useful apps for Android.", rights="© 2026 Digital Slate Database. All rights reserved.",
-        site_desc="Digital Slate Database makes GameSlate, BookSlate, StringSlate, JamSlate, SongSlate, TrackSlate and CeleStar: independent Android apps for games, books, guitars, jamming, songwriting, music practice and the night sky.",
+        site_desc="Digital Slate Database makes GameSlate, BookSlate, StringSlate, JamSlate, SongSlate, TrackSlate, CeleStar and PedalSlate: independent Android apps for games, books, guitars, pedalboards, jamming, songwriting, music practice and the night sky.",
         facts=["No accounts", "Free with ads", "Made in Brazil"],
     ),
     "pt": dict(
         lang="pt-BR", home="Início", apps="Apps", about="Sobre", contact="Contato", other="EN", other_label="English",
         studio_eyebrow="Digital Slate Database", studio_h1="Apps pequenos para<br><em>o que vem a seguir.</em>",
-        studio_lead="Apps Android independentes para seu próximo jogo, seu próximo livro, sua próxima música, sua próxima jam, sua próxima faixa e o céu desta noite. Sem contas, sem bagunça.",
+        studio_lead="Apps Android independentes para seu próximo jogo, seu próximo livro, sua próxima música, sua próxima jam, sua próxima faixa, seu próximo pedalboard e o céu desta noite. Sem contas, sem bagunça.",
         pick_eyebrow="Escolha um app", pick_h2="Escolha uma slate.", details="Ver o app", privacy="Privacidade", terms="Termos",
         shots_h="Capturas de tela", feats_eyebrow="O que tem dentro", more_h="Mais da Digital Slate", more_eyebrow="Outros apps",
         support="Suporte", legal_en="", policy="Política de privacidade", termsfull="Termos de uso", back="Todos os apps",
         dev_eyebrow="Sobre o desenvolvedor", dev_h2="Feito por uma pessoa.",
         dev_p="A Digital Slate Database é um estúdio independente que faz apps Android pequenos e úteis.",
         dev_p2="Dúvidas ou pedidos de privacidade:", tagline="Apps pequenos e úteis para Android.", rights="© 2026 Digital Slate Database. Todos os direitos reservados.",
-        site_desc="A Digital Slate Database faz o GameSlate, o BookSlate, o StringSlate, o JamSlate, o SongSlate, o TrackSlate e o CeleStar: apps Android independentes para jogos, livros, guitarra, música, composição, prática musical e o céu noturno.",
+        site_desc="A Digital Slate Database faz o GameSlate, o BookSlate, o StringSlate, o JamSlate, o SongSlate, o TrackSlate, o CeleStar e o PedalSlate: apps Android independentes para jogos, livros, guitarra, pedalboards, música, composição, prática musical e o céu noturno.",
         facts=["Sem contas", "Grátis com anúncios", "Feito no Brasil"],
     ),
 }
